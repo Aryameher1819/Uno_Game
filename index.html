@@ -1,0 +1,1425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card Clash - Ultimate Card Game</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080D0A;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:root {
+    --green: #35E58B;
+    --black: #080D0A;
+    --panel: #101912;
+    --muted: #A3B0A7;
+    --purple: #7847D9;
+    --yellow: #F4C542;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: block;
+}
+
+.navbar {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #26352A;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-btn, .back-btn {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 900;
+}
+
+.hero {
+    min-height: 650px;
+    padding: 65px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 1.02;
+    font-weight: 900;
+    margin-top: 25px;
+}
+
+.hero h1 span, .green-text {
+    color: var(--green);
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 440px;
+    margin: 22px 0 30px;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    padding: 16px 28px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #35E58B44;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid #536158;
+    color: white;
+    padding: 15px 24px;
+    border-radius: 8px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 55px;
+}
+
+.stats h2 {
+    color: var(--green);
+    font-size: 27px;
+}
+
+.stats small {
+    color: #87958B;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.card-art {
+    width: 360px;
+    height: 370px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid #35E58B40;
+    background: radial-gradient(circle, #35E58B30, transparent 70%);
+    border-radius: 50%;
+}
+
+.art-card {
+    position: absolute;
+    width: 130px;
+    height: 190px;
+    border: 6px solid white;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+    font-weight: 900;
+    box-shadow: 0 15px 40px #0009;
+}
+
+.art-card.one {
+    background: #35C978;
+    transform: rotate(-17deg) translate(-45px, 0);
+}
+
+.art-card.two {
+    background: var(--purple);
+    transform: rotate(12deg) translate(35px, -15px);
+}
+
+.art-card.three {
+    background: var(--yellow);
+    color: #111;
+    transform: rotate(28deg) translate(85px, 35px);
+}
+
+.bottom-section {
+    background: #101912;
+    padding: 28px 10%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+}
+
+.bottom-section strong {
+    color: var(--green);
+}
+
+/* COMMON INNER PAGES */
+
+.page-container {
+    text-align: center;
+    padding: 55px 6%;
+}
+
+.page-container h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    margin-top: 20px;
+    font-weight: 900;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.panel {
+    max-width: 520px;
+    margin: 35px auto;
+    padding: 35px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid #29382D;
+    border-radius: 18px;
+}
+
+.panel label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.panel input {
+    width: 100%;
+    padding: 16px;
+    margin: 13px 0 30px;
+    background: var(--black);
+    border: 1px solid #35443A;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.panel input:focus {
+    border-color: var(--green);
+}
+
+.panel h3 {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.avatars {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.avatar {
+    height: 58px;
+    background: var(--black);
+    border: 2px solid #35443A;
+    border-radius: 12px;
+    font-size: 28px;
+}
+
+.avatar.selected {
+    border-color: var(--green);
+    background: #173624;
+}
+
+.preview {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--black);
+    padding: 17px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.preview span {
+    font-size: 38px;
+}
+
+.preview small {
+    color: var(--green);
+    font-size: 10px;
+}
+
+.preview h2 {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* GAME MODE */
+
+.player-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    width: fit-content;
+    margin: 28px auto 45px;
+    padding: 12px 25px;
+    background: var(--panel);
+    border: 1px solid #29382D;
+    border-radius: 12px;
+}
+
+.player-info span {
+    font-size: 35px;
+}
+
+.player-info small {
+    color: var(--green);
+    font-size: 10px;
+}
+
+.mode-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.mode-card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid #29382D;
+    border-radius: 18px;
+    padding: 35px 22px;
+    transition: .3s;
+}
+
+.mode-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--green);
+}
+
+.mode-card.featured {
+    border: 2px solid var(--green);
+    background: linear-gradient(160deg, #14291C, #101912);
+}
+
+.popular {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--green);
+    color: var(--black);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.mode-icon {
+    width: 85px;
+    height: 85px;
+    margin: 5px auto 23px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+}
+
+.purple { background: var(--purple); }
+.green { background: #176A42; }
+.yellow { background: var(--yellow); }
+
+.mode-card h2 {
+    font-size: 20px;
+}
+
+.mode-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 13px 0;
+    min-height: 45px;
+}
+
+.mode-card .players {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.mode-card button {
+    width: 100%;
+}
+
+/* GAME SCREEN */
+
+.game-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.game-heading {
+    text-align: center;
+}
+
+.game-heading h1 {
+    font-size: 40px;
+    margin: 10px;
+}
+
+.game-heading p {
+    color: var(--muted);
+}
+
+.opponents {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.opponent {
+    background: #142019;
+    border: 1px solid #35443A;
+    border-radius: 10px;
+    padding: 12px 18px;
+    text-align: center;
+    min-width: 110px;
+}
+
+.opponent.active {
+    border-color: var(--green);
+    box-shadow: 0 0 15px #35E58B30;
+}
+
+.opponent span {
+    display: block;
+    font-size: 25px;
+}
+
+.opponent small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.table {
+    min-height: 250px;
+    background: radial-gradient(ellipse, #17633D, #0C2819);
+    border: 2px solid #27764B;
+    border-radius: 25px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.deck-area {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+.deck-area > div {
+    text-align: center;
+}
+
+.deck-area small {
+    display: block;
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.card-back, .game-card {
+    width: 75px;
+    height: 110px;
+    border: 4px solid white;
+    border-radius: 12px;
+    font-size: 38px;
+    font-weight: 900;
+    box-shadow: 0 8px 20px #0006;
+}
+
+.card-back {
+    background: #101010;
+    color: var(--green);
+}
+
+.game-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+}
+
+.game-card small {
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    font-size: 13px;
+}
+
+.card-red { background: #E94444; }
+.card-blue { background: #287CE5; }
+.card-green { background: #20B96C; }
+.card-yellow { background: #E9BE32; color: #151515; }
+
+.message {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #D5E6DA;
+    text-align: center;
+}
+
+.player-area {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.player-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.player-heading span {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.hand {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.hand .game-card {
+    cursor: pointer;
+    transition: .2s;
+}
+
+.hand .game-card:hover {
+    transform: translateY(-12px);
+}
+
+.draw-btn {
+    margin-top: 25px;
+}
+
+.exit-btn {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+/* MODAL */
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000D;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.overlay.show {
+    display: flex;
+}
+
+.overlay-card {
+    background: #101912;
+    border: 1px solid var(--green);
+    border-radius: 18px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.overlay-card h1 {
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.overlay-card p {
+    color: var(--muted);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.footer {
+    color: #718075;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 45px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons, .stats {
+        justify-content: center;
+    }
+
+    .mode-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 50px 6%;
+    }
+
+    .card-art {
+        transform: scale(.8);
+        margin: -20px 0;
+    }
+
+    .stats {
+        gap: 22px;
+    }
+
+    .mode-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    .avatars {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .game-heading h1 {
+        font-size: 32px;
+    }
+
+    .deck-area {
+        gap: 35px;
+    }
+
+    .hand {
+        gap: 5px;
+    }
+
+    .hand .game-card {
+        width: 52px;
+        height: 80px;
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: HOME -->
+
+<section class="screen active" id="home">
+
+<nav class="navbar">
+    <div class="logo">♠ CARD<span>CLASH</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#rules">How to Play</a>
+    </div>
+
+    <button class="nav-btn" onclick="showPage('setup')">
+        PLAY NOW ↗
+    </button>
+</nav>
+
+<div class="hero">
+    <div class="hero-content">
+
+        <div class="tag">✦ THE ULTIMATE CARD BATTLE</div>
+
+        <h1>
+            PLAY YOUR<br>
+            <span>CARDS.</span><br>
+            OWN THE GAME.
+        </h1>
+
+        <p>
+            Bring your friends, make your moves and become
+            the ultimate card champion. The fun starts here!
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn" onclick="showPage('setup')">
+                PLAY NOW ➜
+            </button>
+
+            <button class="secondary-btn" onclick="showPage('rules')">
+                HOW TO PLAY?
+            </button>
+        </div>
+
+        <div class="stats">
+            <div><h2>4</h2><small>PLAYERS</small></div>
+            <div><h2>∞</h2><small>FUN</small></div>
+            <div><h2>100%</h2><small>EXCITEMENT</small></div>
+        </div>
+    </div>
+
+    <div class="card-art">
+        <div class="glow"></div>
+        <div class="art-card one">7</div>
+        <div class="art-card two">2</div>
+        <div class="art-card three">5</div>
+    </div>
+</div>
+
+<div class="bottom-section" id="about">
+    <strong>✦ READY TO CHALLENGE?</strong>
+    <span>One deck. Endless possibilities. Zero boring moments.</span>
+</div>
+
+</section>
+
+
+<!-- PAGE 2: PLAYER SETUP -->
+
+<section class="screen" id="setup">
+
+<nav class="navbar">
+    <div class="logo">♠ CARD<span>CLASH</span></div>
+    <button class="back-btn" onclick="showPage('home')">← BACK HOME</button>
+</nav>
+
+<div class="page-container">
+
+    <div class="tag">✦ PLAYER REGISTRATION</div>
+
+    <h1>WHO'S <span class="green-text">PLAYING?</span></h1>
+
+    <p class="subtitle">
+        Create your player profile before entering the battle.
+    </p>
+
+    <div class="panel">
+
+        <label>YOUR PLAYER NAME</label>
+
+        <input
+            type="text"
+            id="playerNameInput"
+            placeholder="Enter your name..."
+            maxlength="15"
+        >
+
+        <h3>CHOOSE YOUR AVATAR</h3>
+
+        <div class="avatars">
+            <button class="avatar selected" onclick="selectAvatar(this,'😎')">😎</button>
+            <button class="avatar" onclick="selectAvatar(this,'🦊')">🦊</button>
+            <button class="avatar" onclick="selectAvatar(this,'🐼')">🐼</button>
+            <button class="avatar" onclick="selectAvatar(this,'🐯')">🐯</button>
+            <button class="avatar" onclick="selectAvatar(this,'👾')">👾</button>
+            <button class="avatar" onclick="selectAvatar(this,'🐸')">🐸</button>
+        </div>
+
+        <div class="preview">
+            <span id="previewAvatar">😎</span>
+            <div>
+                <small>PLAYER PREVIEW</small>
+                <h2 id="previewName">Your Name</h2>
+            </div>
+        </div>
+
+        <button class="primary-btn full-btn" onclick="continueSetup()">
+            CONTINUE ➜
+        </button>
+
+    </div>
+
+    <p class="footer">ONE GAME. ENDLESS FUN. ✦</p>
+
+</div>
+</section>
+
+
+<!-- PAGE 3: GAME MODE -->
+
+<section class="screen" id="mode">
+
+<nav class="navbar">
+    <div class="logo">♠ CARD<span>CLASH</span></div>
+    <button class="back-btn" onclick="showPage('setup')">← BACK</button>
+</nav>
+
+<div class="page-container">
+
+    <div class="tag">✦ LET THE BATTLE BEGIN</div>
+
+    <h1>CHOOSE YOUR <span class="green-text">BATTLE</span></h1>
+
+    <p class="subtitle">
+        Select your game mode and get ready to play!
+    </p>
+
+    <div class="player-info">
+        <span id="modeAvatar">😎</span>
+        <div style="text-align:left">
+            <small>PLAYING AS</small>
+            <h3 id="modeName">Player</h3>
+        </div>
+    </div>
+
+    <div class="mode-cards">
+
+        <div class="mode-card">
+            <div class="mode-icon purple">🤖</div>
+            <h2>VS COMPUTER</h2>
+            <p>Challenge the computer and show your skills.</p>
+            <div class="players">1 PLAYER + AI</div>
+            <button class="primary-btn" onclick="startGame('computer')">
+                SELECT MODE →
+            </button>
+        </div>
+
+        <div class="mode-card featured">
+            <div class="popular">POPULAR</div>
+            <div class="mode-icon green">👥</div>
+            <h2>2 PLAYERS</h2>
+            <p>Play with a friend and compete for victory.</p>
+            <div class="players">2 PLAYERS</div>
+            <button class="primary-btn" onclick="startGame('2players')">
+                SELECT MODE →
+            </button>
+        </div>
+
+        <div class="mode-card">
+            <div class="mode-icon yellow">🎮</div>
+            <h2>4 PLAYERS</h2>
+            <p>Bring everyone together for an epic battle.</p>
+            <div class="players">4 PLAYERS</div>
+            <button class="primary-btn" onclick="startGame('4players')">
+                SELECT MODE →
+            </button>
+        </div>
+
+    </div>
+
+    <p class="footer">ONE DECK. FOUR COLORS. ENDLESS FUN.</p>
+</div>
+</section>
+
+
+<!-- PAGE 4: ACTUAL GAME -->
+
+<section class="screen" id="game">
+
+<nav class="navbar">
+    <div class="logo">♠ CARD<span>CLASH</span></div>
+    <button class="exit-btn" onclick="exitGame()">EXIT GAME</button>
+</nav>
+
+<div class="game-container">
+
+    <div class="game-heading">
+        <div class="tag">✦ LIVE BATTLE</div>
+        <h1>CARD <span class="green-text">ARENA</span></h1>
+        <p id="turnText">Your turn! Make your move.</p>
+    </div>
+
+    <div class="opponents" id="opponents"></div>
+
+    <div class="table">
+
+        <div class="deck-area">
+
+            <div>
+                <small>DRAW PILE</small>
+                <button class="card-back" onclick="drawCard()">♠</button>
+            </div>
+
+            <div>
+                <small>PLAY PILE</small>
+                <div id="topCard"></div>
+            </div>
+
+        </div>
+
+        <div class="message" id="message">
+            Match the color or number!
+        </div>
+
+    </div>
+
+    <div class="player-area">
+
+        <div class="player-heading">
+            <h2 id="currentPlayer">YOUR CARDS</h2>
+            <span id="cardCount">7 CARDS</span>
+        </div>
+
+        <div class="hand" id="hand"></div>
+
+        <button class="primary-btn draw-btn" onclick="drawCard()">
+            + DRAW CARD
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- RULES PAGE -->
+
+<section class="screen" id="rules">
+
+<nav class="navbar">
+    <div class="logo">♠ CARD<span>CLASH</span></div>
+    <button class="back-btn" onclick="showPage('home')">← HOME</button>
+</nav>
+
+<div class="page-container">
+    <div class="tag">✦ GAME GUIDE</div>
+    <h1>HOW TO <span class="green-text">PLAY?</span></h1>
+
+    <div class="panel">
+        <h3>01. GET YOUR CARDS</h3>
+        <p class="subtitle">Every player starts with 7 cards.</p>
+
+        <br>
+        <h3>02. MATCH YOUR CARD</h3>
+        <p class="subtitle">Play a card with the same color OR number as the top card.</p>
+
+        <br>
+        <h3>03. DRAW A CARD</h3>
+        <p class="subtitle">If you cannot make a move, draw a card. Your turn then passes.</p>
+
+        <br>
+        <h3>04. WIN THE GAME</h3>
+        <p class="subtitle">The first player to finish all their cards wins!</p>
+
+        <button class="primary-btn full-btn" onclick="showPage('setup')">
+            LET'S PLAY ➜
+        </button>
+    </div>
+</div>
+</section>
+
+
+<!-- GAME OVER / TURN MODAL -->
+
+<div class="overlay" id="overlay">
+    <div class="overlay-card">
+        <h1 id="overlayTitle">READY?</h1>
+        <p id="overlayText">Get ready to play!</p>
+        <button class="primary-btn" id="overlayButton" onclick="startNextTurn()">
+            I'M READY →
+        </button>
+    </div>
+</div>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(page) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+
+/* PLAYER SETUP */
+
+let playerName = "";
+let playerAvatar = "😎";
+
+const nameInput = document.getElementById("playerNameInput");
+
+nameInput.addEventListener("input", function() {
+    document.getElementById("previewName").innerText =
+        nameInput.value.trim() || "Your Name";
+});
+
+function selectAvatar(button, avatar) {
+    playerAvatar = avatar;
+
+    document.querySelectorAll(".avatar").forEach(item => {
+        item.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    document.getElementById("previewAvatar").innerText = avatar;
+}
+
+function continueSetup() {
+    playerName = nameInput.value.trim();
+
+    if (!playerName) {
+        alert("Please enter your player name!");
+        nameInput.focus();
+        return;
+    }
+
+    document.getElementById("modeName").innerText = playerName;
+    document.getElementById("modeAvatar").innerText = playerAvatar;
+
+    showPage("mode");
+}
+
+
+/* GAME VARIABLES */
+
+const colors = ["red", "blue", "green", "yellow"];
+
+let players = [];
+let deck = [];
+let discard = [];
+let currentTurn = 0;
+let gameMode = "computer";
+let gameOver = false;
+let awaitingPass = false;
+let aiTimer = null;
+
+
+/* CREATE DECK */
+
+function createDeck() {
+    const cards = [];
+
+    colors.forEach(color => {
+        for (let number = 0; number <= 9; number++) {
+            cards.push({ color, number });
+        }
+    });
+
+    return cards.sort(() => Math.random() - 0.5);
+}
+
+
+/* START GAME */
+
+function startGame(mode) {
+    gameMode = mode;
+    gameOver = false;
+    awaitingPass = false;
+    currentTurn = 0;
+
+    if (aiTimer) clearTimeout(aiTimer);
+
+    deck = createDeck();
+    discard = [];
+
+    const totalPlayers = mode === "4players" ? 4 : 2;
+
+    players = [{
+        name: playerName,
+        avatar: playerAvatar,
+        hand: []
+    }];
+
+    for (let i = 1; i < totalPlayers; i++) {
+        players.push({
+            name: mode === "computer" ? "Computer" : "Player " + (i + 1),
+            avatar: mode === "computer"
+                ? "🤖"
+                : ["🐼", "🦊", "🐯"][i - 1],
+            hand: []
+        });
+    }
+
+    players.forEach(player => {
+        for (let i = 0; i < 7; i++) {
+            player.hand.push(deck.pop());
+        }
+    });
+
+    discard.push(deck.pop());
+
+    document.getElementById("overlay").classList.remove("show");
+
+    showPage("game");
+    renderGame();
+    showTurn();
+}
+
+
+/* RENDER GAME */
+
+function renderGame() {
+    const top = discard[discard.length - 1];
+
+    document.getElementById("topCard").innerHTML =
+        `<div class="game-card card-${top.color}">
+            <small>${top.number}</small>
+            ${top.number}
+        </div>`;
+
+    document.getElementById("opponents").innerHTML =
+        players.map((player, index) => `
+            <div class="opponent ${index === currentTurn ? "active" : ""}">
+                <span>${player.avatar}</span>
+                <strong>${player.name}</strong>
+                <small>${player.hand.length} cards</small>
+            </div>
+        `).join("");
+
+    document.getElementById("currentPlayer").innerText =
+        players[currentTurn].name + "'S CARDS";
+
+    document.getElementById("cardCount").innerText =
+        players[currentTurn].hand.length + " CARDS";
+
+    document.getElementById("hand").innerHTML =
+        players[currentTurn].hand.map((card, index) => `
+            <button class="game-card card-${card.color}"
+                onclick="playCard(${index})">
+                <small>${card.number}</small>
+                ${card.number}
+            </button>
+        `).join("");
+}
+
+
+/* TURN MANAGEMENT */
+
+function showTurn() {
+    if (gameOver) return;
+
+    const player = players[currentTurn];
+
+    document.getElementById("turnText").innerText =
+        player.name + "'s turn!";
+
+    if (gameMode === "computer" && currentTurn !== 0) {
+        document.getElementById("message").innerText =
+            "Computer is thinking...";
+
+        aiTimer = setTimeout(computerTurn, 1000);
+    }
+
+    else if (gameMode !== "computer" && currentTurn !== 0) {
+        document.getElementById("overlayTitle").innerText =
+            player.name + "'s turn";
+
+        document.getElementById("overlayText").innerText =
+            "Pass the device to " + player.name + " and get ready.";
+
+        document.getElementById("overlayButton").innerText =
+            "I'M READY →";
+
+        document.getElementById("overlayButton").onclick =
+            startNextTurn;
+
+        document.getElementById("overlay").classList.add("show");
+        awaitingPass = true;
+    }
+
+    else {
+        document.getElementById("message").innerText =
+            "Match the color or number!";
+    }
+}
+
+function startNextTurn() {
+    document.getElementById("overlay").classList.remove("show");
+    awaitingPass = false;
+}
+
+
+/* RECYCLE DECK WHEN EMPTY */
+
+function drawFromDeck() {
+    if (deck.length === 0) {
+        if (discard.length <= 1) return null;
+
+        const top = discard.pop();
+
+        deck = discard.sort(() => Math.random() - 0.5);
+        discard = [top];
+    }
+
+    return deck.pop();
+}
+
+
+/* PLAY CARD */
+
+function playCard(index) {
+    if (gameOver || awaitingPass) return;
+
+    if (gameMode === "computer" && currentTurn !== 0) return;
+
+    const hand = players[currentTurn].hand;
+    const card = hand[index];
+    const top = discard[discard.length - 1];
+
+    if (card.color !== top.color && card.number !== top.number) {
+        document.getElementById("message").innerText =
+            "Not a matching card! Try another.";
+        return;
+    }
+
+    hand.splice(index, 1);
+    discard.push(card);
+
+    if (hand.length === 0) {
+        endGame(currentTurn);
+        return;
+    }
+
+    document.getElementById("message").innerText =
+        card.color.toUpperCase() + " " + card.number + " played!";
+
+    nextTurn();
+}
+
+
+/* DRAW CARD */
+
+function drawCard() {
+    if (gameOver || awaitingPass) return;
+
+    if (gameMode === "computer" && currentTurn !== 0) return;
+
+    const card = drawFromDeck();
+
+    if (!card) {
+        document.getElementById("message").innerText =
+            "No more cards available!";
+        return;
+    }
+
+    players[currentTurn].hand.push(card);
+
+    document.getElementById("message").innerText =
+        players[currentTurn].name + " drew a card.";
+
+    nextTurn();
+}
+
+
+/* COMPUTER TURN */
+
+function computerTurn() {
+    if (gameOver || currentTurn === 0) return;
+
+    const hand = players[currentTurn].hand;
+    const top = discard[discard.length - 1];
+
+    const index = hand.findIndex(card =>
+        card.color === top.color || card.number === top.number
+    );
+
+    if (index !== -1) {
+        const card = hand.splice(index, 1)[0];
+        discard.push(card);
+
+        if (hand.length === 0) {
+            renderGame();
+            endGame(currentTurn);
+            return;
+        }
+
+        document.getElementById("message").innerText =
+            "Computer played a card!";
+    }
+
+    else {
+        const card = drawFromDeck();
+
+        if (card) hand.push(card);
+
+        document.getElementById("message").innerText =
+            "Computer drew a card!";
+    }
+
+    nextTurn();
+}
+
+
+/* NEXT PLAYER */
+
+function nextTurn() {
+    if (gameOver) return;
+
+    currentTurn = (currentTurn + 1) % players.length;
+
+    renderGame();
+    showTurn();
+}
+
+
+/* WINNER */
+
+function endGame(winnerIndex) {
+    gameOver = true;
+
+    const winner = players[winnerIndex];
+
+    document.getElementById("overlayTitle").innerText =
+        "🏆 " + winner.name + " WINS!";
+
+    document.getElementById("overlayText").innerText =
+        "Amazing game! All cards finished. Ready for another round?";
+
+    document.getElementById("overlayButton").innerText =
+        "PLAY AGAIN";
+
+    document.getElementById("overlayButton").onclick = () => {
+        startGame(gameMode);
+    };
+
+    document.getElementById("overlay").classList.add("show");
+}
+
+
+/* EXIT GAME */
+
+function exitGame() {
+    if (confirm("Do you want to exit the game?")) {
+        if (aiTimer) clearTimeout(aiTimer);
+
+        document.getElementById("overlay").classList.remove("show");
+        showPage("home");
+    }
+}
+
+</script>
+
+</body>
+</html>
+
+
